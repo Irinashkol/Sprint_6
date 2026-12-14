@@ -2,7 +2,7 @@ import allure
 from pages.base_page import BasePage
 from urls import MAIN_URL
 from locators.main_locators import MainLocators
-from selenium.webdriver import ActionChains
+
 
 
 class MainPage(BasePage):
@@ -16,22 +16,18 @@ class MainPage(BasePage):
 
     @allure.step("кликнуть по вопросу с нужным индексом {index}")
     def click_question(self, index):
-        locator = (MainLocators.QUESTION[0], MainLocators.QUESTION[1].format(index))
-        question = self.scroll_to_element(locator)
-        self._wait_for_element(locator)
-        # кликаем в левой части заголовка, где текст, — мимо картинки, иначе не получалось
-        ActionChains(self.driver).move_to_element_with_offset(question, -question.size["width"] // 4, 0).click().perform()
-        return question
+        locator = MainLocators.question_by_index(index)
+        return self.click_element_left_side(locator)
     
-    @allure.step("Получить ответ с соответствующим индексом")
+    @allure.step("Получить ответ с соответствующим индексом {index}")
     def get_answer_text(self, index):
-        locator = (MainLocators.ANSWER[0], MainLocators.ANSWER[1].format(index))
-        return self.find_element(locator).text
+        locator = (MainLocators.answer_by_index(index))
+        return self.get_text(locator)
     
 
     @allure.step("Проверяем видимость ответа {index}")
     def is_answer_visible(self, index):
-        locator = (MainLocators.ANSWER[0], MainLocators.ANSWER[1].format(index))
+        locator = (MainLocators.answer_by_index(index))
         return self.is_element_present(locator)
     
     @allure.step("Кликнуть по логотипу Яндекса")

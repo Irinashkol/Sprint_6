@@ -2,6 +2,7 @@ import allure
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
+from selenium.webdriver import ActionChains
 
 TIMEOUT = 10
 
@@ -55,6 +56,15 @@ class BasePage:
     def click_element(self, locator, timeout=TIMEOUT):
         self._wait_for_element(locator, timeout)
         self._wait_for_element_to_be_clickable(locator, timeout).click()
+
+    @allure.step("Клик по левой части элемента c локатором: {locator}")
+    def click_element_left_side(self, locator, timeout=TIMEOUT):
+        element = self.scroll_to_element(locator)
+        self._wait_for_element(locator, timeout)
+        ActionChains(self.driver).move_to_element_with_offset(
+            element, -element.size["width"] // 4, 0
+        ).click().perform()
+        return element
 
     @allure.step("Ввод текста в элемент c локатором: {locator}")
     def send_keys_to_element(self, locator, keys, timeout=TIMEOUT):

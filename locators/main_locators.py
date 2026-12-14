@@ -34,9 +34,16 @@ class MainLocators:
     # индекс 7 - Да, обязательно. Всем самокатов! И Москве, и Московской области.
     ANSWER = (By.ID, "accordion__panel-{}")
 
-    # ,Блок "Вопросы о важном"
+    # Блок "Вопросы о важном"
     QUESTION_BLOCK = (By.CLASS_NAME, "accordion")
 
     # иконка Яндекс рядом с логоипом Самокат
     YANDEX = (By.XPATH, "//*[contains(@class, 'Header_LogoYandex')]")
     
+    @staticmethod
+    def question_by_index(index):
+        return (By.ID, f"accordion__heading-{index}")
+
+    @staticmethod
+    def answer_by_index(index):
+        return (By.ID, f"accordion__panel-{index}")

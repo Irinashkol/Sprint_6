@@ -54,13 +54,12 @@ class OrderPage(BasePage):
         self.click_element(OrderLocators.THEN_BUTTON)
 
     @allure.step("Заполнить первую страницу заказа и нажать 'Далее'")
-    def fill_first_step(self, name, last_name, address, station_name, phone):
-
-        self.write_first_name(name)
-        self.write_last_name(last_name)
-        self.write_address(address)
-        self.select_metro_station(station_name)
-        self.write_phone(phone)
+    def fill_first_step(self, order_data):
+        self.write_first_name(order_data["name"])
+        self.write_last_name(order_data["last_name"])
+        self.write_address(order_data["address"])
+        self.select_metro_station(order_data["station"])
+        self.write_phone(order_data["phone"])
         self.click_next_button()
 
     @allure.step("Выбрать дату доставки(сегодня)")
@@ -86,11 +85,10 @@ class OrderPage(BasePage):
         self.click_element(OrderLocators.YES)
 
     @allure.step("Заполнить вторую страницу заказа и нажать 'Заказать'")
-    def fill_second_step(self, period, color):
-    
+    def fill_second_step(self, order_data):
         self.choose_date()
-        self.choose_period(period)
-        self.choose_color_checkbox(color)
+        self.choose_period(order_data["period"])
+        self.choose_color(order_data["color"])
         self.click_order_button()
         self.click_button_yes()
 
